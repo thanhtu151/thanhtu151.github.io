@@ -11,7 +11,7 @@ const nap=u=>new Promise((ok,loi)=>{const s=document.createElement('script');s.s
 const tai=async()=>{for(const u of CDN){if(window.THREE)return;try{await nap(u)}catch{}}if(!window.THREE)throw 1};
 let hennoi;const noi=t=>{$('nhac').textContent=t;clearTimeout(hennoi);if(t)hennoi=setTimeout(()=>{$('nhac').textContent=''},9000)};
 let T,may,canh,mat,cay,than,bong,tuyet,den=[],the=null,luong=null,chay=0,ten='',tep=null;
-let huong=null,yaw0=0,cao=.45,co=1,xoay=0,t0=0,lacluc=-9,theluc=0,chi=false;
+let huong=null,yaw0=0,cao=.45,co=1,xoay=0,t0=0,lacluc=-9,theluc=0,chi=false,dakeo=false,nhackeo=false,keo0=0,go0=0,lech=0;
 
 // Đọc đường SVG tuyệt đối (M L H V C Q Z) thành hình phẳng của three.js
 function hinh(d){
@@ -74,13 +74,21 @@ function datcay(nx=0,ny=-.42){
   cay.position.set(v.x/ngang*xa,-cao,v.z/ngang*xa);yaw0=Math.atan2(-cay.position.x,-cay.position.z);
 }
 const nay=t=>t<=0?0:t>=1?1:1+2**(-9*t)*Math.sin((t*9-.75)*2.1)*-1;
+// Cây vừa ra thì bàn tay kéo cây qua lại kèm một dòng nhắc; kéo thử xong hoặc sau 4,5 giây thì tới bàn tay gõ
+function hetkeo(a){dakeo=true;go0=a+.4;if(nhackeo)noi('')}
 // Bàn tay gõ vào cây, cây rung nhẹ theo nhịp gõ, để người xem tự hiểu là chạm vào cây
 function chitay(a){
-  const g=chi&&a>1.8&&!ngon.size?(a-1.8)%1.9:-1;$('tay').hidden=g<0;if(g<0)return 0;
-  mat.updateMatrixWorld();cay.updateMatrixWorld();const v=cay.localToWorld(new T.Vector3(70,215,40)).project(mat),go=Math.max(0,1-Math.abs(g-.6)/.28),s=g-.6;
+  lech=0;const k=a-keo0;
+  if(chi&&!dakeo&&k>0){
+    if(!nhackeo){nhackeo=true;noi(matchMedia('(pointer:coarse)').matches?'Kéo để dời, chụm hai ngón để phóng to':'Kéo để dời, lăn chuột để phóng to')}
+    if(k>4.5)hetkeo(a);
+  }
+  const keo=chi&&nhackeo&&!dakeo&&!ngon.size,g=chi&&dakeo&&a>go0&&!ngon.size?(a-go0)%1.9:-1;$('tay').hidden=g<0&&!keo;if(g<0&&!keo)return 0;
+  if(keo)lech=Math.sin(k*2.8)*70*Math.min(1,k*2,(4.5-k)*2);
+  mat.updateMatrixWorld();cay.updateMatrixWorld();const v=cay.localToWorld(new T.Vector3(70+lech,215,40)).project(mat),go=keo?1:Math.max(0,1-Math.abs(g-.6)/.28),s=g-.6;
   $('tay').style.transform='translate('+(v.x+1)/2*$('ban').clientWidth+'px,'+(1-v.y)/2*$('ban').clientHeight+'px)';
   $('tay').lastChild.style.transform='translate('+(1-go)*16+'px,'+(1-go)*20+'px) scale('+(1-go*.12)+')';
-  const o=$('tay').firstChild.style;o.opacity=s>0&&s<.7?1-s/.7:0;o.transform='scale('+(.3+Math.max(0,s)*1.9)+')';
+  const o=$('tay').firstChild.style;o.opacity=keo?.9:s>0&&s<.7?1-s/.7:0;o.transform='scale('+(keo?.6:.3+Math.max(0,s)*1.9)+')';
   return s>0&&s<.8?Math.sin(s*28)*.075*(1-s/.8):0;
 }
 function ve1(ms){
@@ -88,7 +96,7 @@ function ve1(ms){
   const a=t-t0,l=t-lacluc,r=l<1.1?Math.sin(l*34)*.17*(1-l/1.1):chitay(a);
   cay.scale.setScalar(.3/468*co);cay.rotation.set(0,yaw0+xoay+Math.sin(t*.9)*.2,0);
   cay.hop.scale.setScalar(Math.max(.001,nay(a/.7)));cay.hop.rotation.z=-r*.5;
-  const m=Math.max(.001,nay((a-.6)/1));than.scale.set(m,m*(1+Math.sin(t*2.6)*.012),m);than.position.y=70*(1-m)+(l<1.1?Math.abs(Math.sin(l*12))*16*(1-l/1.1):0);than.rotation.z=r;
+  const m=Math.max(.001,nay((a-.6)/1));than.scale.set(m,m*(1+Math.sin(t*2.6)*.012),m);than.position.y=70*(1-m)+(l<1.1?Math.abs(Math.sin(l*12))*16*(1-l/1.1):0);than.rotation.z=r;than.position.x=cay.hop.position.x=bong.position.x=lech;
   bong.scale.setScalar(Math.min(1,a+.01));den.forEach((d,i)=>d.material.emissiveIntensity=.35+.65*Math.max(0,Math.sin(t*3+i*1.7)));
   tuyet.position.copy(cay.position);const p=tuyet.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-.0016;if(y<0)y=.9;p.setY(i,y)}p.needsUpdate=true;
   if(the){ // quẻ bay từ hộp quà lên phía trên cây rồi quay mặt về người xem
@@ -117,7 +125,7 @@ async function batdau(coCam){
   if(xin){await xin;addEventListener('deviceorientation',nghiengmay);addEventListener('devicemotion',lacmay)}
   if(cam)await cam;
   if(!$('ban').open)return;
-  await vietten();$('vao').hidden=true;$('dk').hidden=false;khung();co=1;xoay=0;await new Promise(r=>setTimeout(r,120));datcay();t0=performance.now()/1000;chi=true;cancelAnimationFrame(chay);chay=requestAnimationFrame(ve1);
+  await vietten();$('vao').hidden=true;$('dk').hidden=false;khung();co=1;xoay=0;await new Promise(r=>setTimeout(r,120));datcay();t0=performance.now()/1000;chi=true;dakeo=nhackeo=false;keo0=hong?6.5:1.6;cancelAnimationFrame(chay);chay=requestAnimationFrame(ve1);
   noi(hong?'Không mở được camera ở đây nên cây đứng trong tuyết. Muốn thấy trên bàn thì mở trang bằng Safari hoặc Chrome.':'');
 }
 let cu=null;const lacmay=e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(cu&&Math.abs(a.x-cu.x)+Math.abs(a.y-cu.y)+Math.abs(a.z-cu.z)>24)laccay();cu={x:a.x,y:a.y,z:a.z}};
@@ -138,7 +146,7 @@ $('ba').addEventListener('pointerdown',e=>{if(!chay)return;$('ba').setPointerCap
 $('ba').addEventListener('pointermove',e=>{const n=ngon.get(e.pointerId);if(!n)return;n.x=e.clientX;n.y=e.clientY;
   if(ngon.size===2){const h=haingon();co=Math.min(2.6,Math.max(.35,goc.co*h.d/goc.d));xoay=goc.xoay-(h.g-goc.g);return}
   if(!di&&Math.hypot(n.x-n.x0,n.y-n.y0)<9)return;di=true;if(ngon.size===1&&!goc)datcay(n.x/innerWidth*2-1,1-n.y/innerHeight*2)});
-const tha=e=>{const n=ngon.get(e.pointerId);if(!n)return;ngon.delete(e.pointerId);if(!ngon.size){goc=null;if(!di&&e.type==='pointerup')laccay()}};
+const tha=e=>{const n=ngon.get(e.pointerId);if(!n)return;ngon.delete(e.pointerId);if(!ngon.size){goc=null;if(di&&chi&&!dakeo)hetkeo(performance.now()/1000-t0);if(!di&&e.type==='pointerup')laccay()}};
 $('ba').addEventListener('pointerup',tha);$('ba').addEventListener('pointercancel',tha);
 $('ba').addEventListener('wheel',e=>{e.preventDefault();co=Math.min(2.6,Math.max(.35,co*(e.deltaY<0?1.08:.92)))},{passive:false});
 $('chup').addEventListener('click',async()=>{
