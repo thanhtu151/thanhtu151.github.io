@@ -105,7 +105,7 @@ async function laccay(){
   const k=window.NOEL.so();noi('');
   const c=await ve(Q[k]);const m=new T.CanvasTexture(c);m.encoding=T.sRGBEncoding;m.anisotropy=4;
   the=new T.Mesh(new T.PlaneGeometry(1,1.25),new T.MeshBasicMaterial({map:m,side:T.DoubleSide,depthTest:false,transparent:true}));the.renderOrder=9;the.visible=false;mat.add(the);theluc=Math.max(performance.now()/1000,t+.85);
-  $('sanghat').hidden=false;noi(Q[k][0]+'! Bấm Chụp ảnh để khoe group.');
+  $('sanghat').hidden=false;$('ba').setAttribute('role','img');$('ba').setAttribute('aria-label',Q[k].join('. '));
 }
 async function batdau(coCam){
   $('mocam').disabled=$('kocam').disabled=true;$('mocam').textContent='Đang gọi cây thông…';
