@@ -42,6 +42,7 @@ dialog::backdrop{background:#2a060ee0}
 @keyframes sh{20%,60%{transform:rotate(-7deg)}40%,80%{transform:rotate(7deg)}}
 #card form{justify-content:center;flex-wrap:nowrap}#so{width:130px;text-align:center;font-size:26px;letter-spacing:5px;border-color:#cbbfa9;background:#fff}
 #card .err{color:var(--redd)}#loi{font-size:18px;text-align:left}#ky{text-align:right;font:700 21px "Baloo 2",sans-serif}
+#latu{display:block;margin:8px auto 0;background:none;font-size:15px;text-decoration:underline;opacity:.7;padding:8px}
 #dong{margin-top:14px;height:46px;padding:0 22px;border-radius:12px;background:#e6dcc9;color:var(--ink);font-weight:700}
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.55;animation:f linear infinite}
@@ -77,7 +78,7 @@ dialog::backdrop{background:#2a060ee0}
 <svg id="box" viewBox="0 0 132 118" aria-hidden="true"><rect x="14" y="40" width="104" height="74" rx="11" fill="#d23645"/><path d="M90 40h28v63q0 11-11 11H90z" fill="#a92534"/><g id="lid"><rect x="5" y="24" width="122" height="27" rx="8" fill="#e6dcc9"/><path d="M66 26C50 8 26 10 26 25s26 16 40 1c14 15 40 14 40-1S82 8 66 26z" fill="#d23645"/><circle cx="66" cy="26" r="8" fill="#a92534"/></g></svg>
 <h2 id="ten"></h2>
 <div id="hoi"><p style="margin-inline:auto">Nhập số có 3 chữ số trên thiệp của bạn.</p><form id="fs"><input id="so" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Số trên thiệp"><button class="go">Mở quà</button></form><p class="err" id="e1" role="status"></p></div>
-<div id="thu" hidden><p id="loi"></p><p id="ky">Tứ</p><button class="go" id="goi" type="button">Mời cây thông ra bàn</button><button class="phu go" id="rut" type="button" hidden>Rút quẻ</button></div>
+<div id="thu" hidden><p id="loi"></p><p id="ky">Tứ</p><button class="go" id="goi" type="button">Mời cây thông ra bàn</button><button id="latu" type="button" hidden>Mình là Tứ</button><button class="phu go" id="rut" type="button" hidden>Rút quẻ</button></div>
 <button id="dong" type="button">Đóng</button>
 </div></dialog>
 <script>
@@ -122,12 +123,16 @@ function draw(){
   $('nhan').textContent=n?P[S.mo[n-1]][0]:'Noel';
   $('ghep').hidden=!n&&!S.chung;
 }
+// Hộp của Tứ (người làm quà) ai cũng mở được, không cần số và không tính là hộp của người xem
+const TU=P.findIndex(p=>p[0]==='Tứ');
 function show(open){
-  const p=P[cur];$('ten').textContent=(open?'Gửi ':'Quà của ')+p[0];
+  const p=P[cur],khach=open&&cur===TU&&!S.mo.includes(TU);$('goi').hidden=khach;$('latu').hidden=!khach;
+  $('ten').textContent=(cur===TU?'Hộp của ':open?'Gửi ':'Quà của ')+p[0];
   $('hoi').hidden=open;$('thu').hidden=!open;$('card').classList.toggle('open',open);
   $('loi').textContent=p[3];
 }
-$('gifts').addEventListener('click',e=>{const g=e.target.closest('.gift');if(!g)return;cur=+g.dataset.i;$('so').value='';$('e1').textContent='';show(S.mo.includes(cur));$('d').showModal();if(!S.mo.includes(cur))$('so').focus()});
+$('gifts').addEventListener('click',e=>{const g=e.target.closest('.gift');if(!g)return;cur=+g.dataset.i;$('so').value='';$('e1').textContent='';show(S.mo.includes(cur)||cur===TU);$('d').showModal();if(!$('hoi').hidden)$('so').focus()});
+$('latu').addEventListener('click',()=>{show(false);$('so').focus()});
 const shake=()=>{$('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake')};
 $('fs').addEventListener('submit',e=>{e.preventDefault();shake();
   if($('so').value.trim()!==P[cur][1]){$('e1').textContent='Chưa đúng, xem lại số trên thiệp nha.';$('so').select();return}
