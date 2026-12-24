@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Cây thông Noel 2026</title><meta name="robots" content="noindex">
-<meta name="claude:search" content="Trang lời chúc Giáng Sinh có cây thông đội mũ Noel và 19 hộp quà mang tên. Mỗi người chạm hộp quà của mình, nhập số trên thiệp để đọc lời chúc riêng và nhận một mảnh chữ, rồi cả nhóm ghép thành một câu để mở dàn đồng ca cây thông biết hát. Có rút quẻ vui đầu năm và lưu thành ảnh. Nền đỏ rượu, tuyết rơi. Còn gọi là thiệp Noel online, lịch mở quà.">
+<meta name="claude:search" content="Trang lời chúc Giáng Sinh có cây thông đội mũ Noel và 19 hộp quà mang tên. Mỗi người chạm hộp quà của mình, nhập số trên thiệp để đọc lời chúc riêng và nhận một mảnh chữ, rồi cả nhóm ghép thành một câu để mở dàn đồng ca cây thông biết hát. Có cây thông 3D đứng trên bàn qua camera, lắc ra quẻ vui đầu năm và chụp ảnh. Nền đỏ rượu, tuyết rơi. Còn gọi là thiệp Noel online, lịch mở quà.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700&display=swap">
 <style>
@@ -77,14 +77,14 @@ dialog::backdrop{background:#2a060ee0}
 <section id="ghep"><div><h2>Còn một món quà chung</h2><p>Mỗi hộp quà giấu một chữ cái có đánh số. Nhắn chữ của bạn vào group, ghép đủ câu rồi gõ vào đây. Gõ đúng thì 19 cây thông sẽ sống dậy và hát. Thiếu vài chữ vẫn đoán được đó.</p>
 <div id="o"></div>
 <form id="fc"><input id="cau" aria-label="Câu ghép được" placeholder="Gõ cả câu, không cần dấu" autocomplete="off"><button class="go">Mở quà chung</button></form><p class="err" id="e2" role="status"></p>
-<div id="chung" hidden tabindex="-1"><h2>Giáng Sinh an lành nhen!</h2><p>Cả công ty mình quen nhắn tin hơn nói chuyện, nên lời chúc này cũng gửi qua màn hình cho đúng kiểu.</p><p>Cảm ơn mọi người vì một năm làm việc cùng nhau. Chúc ai cũng có một mùa Noel ấm áp, một năm mới khoẻ mạnh, và thêm vài lần quay sang bàn bên cạnh để cười với nhau.</p><p class="t" style="font-size:21px;font-weight:700">Tu</p></div><div id="ca" hidden></div></div></section>
-<footer>Tu làm tặng mọi người, Noel 2026</footer>
+<div id="chung" hidden tabindex="-1"><h2>Giáng Sinh an lành nhen!</h2><p>Cả công ty mình quen nhắn tin hơn nói chuyện, nên lời chúc này cũng gửi qua màn hình cho đúng kiểu.</p><p>Cảm ơn mọi người vì một năm làm việc cùng nhau. Chúc ai cũng có một mùa Noel ấm áp, một năm mới khoẻ mạnh, và thêm vài lần quay sang bàn bên cạnh để cười với nhau.</p><p class="t" style="font-size:21px;font-weight:700">Tứ</p></div><div id="ca" hidden></div></div></section>
+<footer>Tứ làm tặng mọi người, Noel 2026</footer>
 <div id="snow" aria-hidden="true"></div>
 <dialog id="d" aria-labelledby="ten"><div id="card">
 <svg id="box" viewBox="0 0 132 118" aria-hidden="true"><rect x="14" y="40" width="104" height="74" rx="11" fill="#d23645"/><path d="M90 40h28v63q0 11-11 11H90z" fill="#a92534"/><g id="lid"><rect x="5" y="24" width="122" height="27" rx="8" fill="#e6dcc9"/><path d="M66 26C50 8 26 10 26 25s26 16 40 1c14 15 40 14 40-1S82 8 66 26z" fill="#d23645"/><circle cx="66" cy="26" r="8" fill="#a92534"/></g></svg>
 <h2 id="ten"></h2>
 <div id="hoi"><p style="margin-inline:auto">Nhập số có 3 chữ số trên thiệp của bạn.</p><form id="fs"><input id="so" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Số trên thiệp"><button class="go">Mở quà</button></form><p class="err" id="e1" role="status"></p></div>
-<div id="thu" hidden><p id="loi"></p><p id="ky">Tu</p><div id="manh"><b></b><span></span></div><button class="go" id="rut" type="button">Rút quẻ vui 2027</button></div>
+<div id="thu" hidden><p id="loi"></p><p id="ky">Tứ</p><div id="manh"><b></b><span></span></div><button class="go" id="goi" type="button">Mời cây thông ra bàn</button><button class="phu go" id="rut" type="button">Rút quẻ nhanh</button></div>
 <button id="dong" type="button">Đóng</button>
 </div></dialog>
 <script>
@@ -106,7 +106,7 @@ const P=[
 ["Dương", "807", 19, "Chúc Dương mùa Noel đủ mát để thấy vui, đủ ấm để thấy gần. Năm mới nhiều nắng đẹp, nhiều tin tốt, và có thời gian cho điều mình thích."],
 ["Ngọc", "432", 10, "Cây thông nhỏ này gửi Ngọc kèm lời chúc: Giáng Sinh bình an, năm mới sáng lấp lánh theo cách riêng của Ngọc, không cần giống ai hết."],
 ["Nhàn", "576", 4, "Chúc Nhàn năm mới được đúng như tên: việc vẫn xong mà người vẫn nhàn. Giáng Sinh này nhớ dành cho mình một buổi không làm gì cả nha."],
-["Tứ", "144", 17, "Tặng Tứ bốn điều cho hợp tên: sức khoẻ, niềm vui, tiền về đều và ngủ ngon. Giáng Sinh vui vẻ, năm mới đủ cả bốn!"],
+["Tứ", "144", 17, "Hộp này là của người làm quà nè. Cảm ơn cả nhà đã mở hộp! Chúc mọi người bốn điều cho hợp tên mình: sức khoẻ, niềm vui, tiền về đều và ngủ ngon."],
 ["Quyên", "981", 8, "Giáng Sinh an lành nha Quyên! Chúc năm mới nhẹ nhàng mà rực rỡ, gặp toàn người dễ thương và những ngày làm việc trôi êm."],
 ["Teru", "369", 15, "Merry Christmas, Teru! Chúc Teru đón Noel thật vui, năm mới khoẻ mạnh, nhiều chuyến đi hay và nhiều món ngon đáng nhớ."],
 ["Na", "725", 13, "Chị Na ơi, cảm ơn chị vì món quà hôm trước nha. Em in tặng lại chị cây thông này, hộp quà lắc được đó. Chúc chị Giáng Sinh ấm áp, năm mới ý tưởng đầy ắp và bản nào gửi đi cũng được duyệt ngay!"]
@@ -153,4 +153,4 @@ $('fc').addEventListener('submit',e=>{e.preventDefault();
 window.NOEL={P,$,flakes,cur:()=>cur};
 flakes(S.chung?70:26);draw();
 }
-</script><script src="vui.js"></script></body></html>
+</script><script src="vui.js"></script><script src="ban.js"></script></body></html>

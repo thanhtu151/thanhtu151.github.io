@@ -114,14 +114,16 @@ const lac=e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(
 const batlac=()=>{if(!nghe){nghe=true;addEventListener('devicemotion',lac)}$('bat').hidden=true};
 const canxin=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function';
 if(!matchMedia('(pointer:coarse)').matches)$('moi').textContent='Chạm vào ống quẻ để rút.';
-else if(canxin)$('bat').hidden=false;else batlac();
+else{batlac();$('bat').hidden=!canxin}
 $('bat').addEventListener('click',()=>DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')batlac();else{$('bat').hidden=true;$('moi').textContent='Chạm vào ống quẻ để rút.'}}).catch(()=>{$('bat').hidden=true}));
 $('rut').addEventListener('click',()=>{ten=P[cur()][0];datlai();$('que').showModal()});
 $('ong').addEventListener('click',rut);$('lai').addEventListener('click',datlai);
 $('dq').addEventListener('click',()=>$('que').close());
 $('que').addEventListener('click',e=>{if(e.target===$('que'))$('que').close()});
-$('luu').addEventListener('click',async()=>{
+const luu=async(tep,anh,tenanh)=>{
   if(tep&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[tep]})){try{await navigator.share({files:[tep]});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=$('anh').src;a.download='que-2027.png';a.click();
-});
+  const a=document.createElement('a');a.href=anh;a.download=tenanh;a.click();
+};
+$('luu').addEventListener('click',()=>luu(tep,$('anh').src,'que-2027.png'));
+Object.assign(window.NOEL,{Q,ve:(q,t=P[cur()][0])=>{ten=t;return ve(q)},luu});
 }
