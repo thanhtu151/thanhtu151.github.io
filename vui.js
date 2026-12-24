@@ -10,7 +10,7 @@ $('ca').innerHTML=`<h2>Dàn đồng ca 19 cây thông</h2><p>Bật tiếng lên 
 const cays=[...document.querySelectorAll('.ca')];
 let ac,out;
 function mo(){
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();const g=ac.createGain();g.gain.value=.9;out.connect(g).connect(ac.destination)}
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();const g=ac.createGain();g.gain.value=.78;out.connect(g).connect(ac.destination)}
   if(ac.state!=='running')ac.resume();
 }
 // Giọng "la": sóng răng cưa đi qua ba dải cộng hưởng của khoang miệng
@@ -32,10 +32,10 @@ const cua=m=>{while(m<55)m+=12;while(m>86)m-=12;return cays.findIndex((_,i)=>not
 const L=[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5]];
 const BAI=[...L,[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],...L,[67,1],[67,1],[65,1],[62,1],[60,4]];
 const C=[48,55,64],F=[53,57,60],G=[43,55,59],HA=[C,C,C,C,F,C,G,G,C,C,C,C,F,C,G,C];
-// Người xem gõ "Joy to the World" (1719/1839, hết bản quyền), trải trên 15 cây: [nốt, số phách]
-const DOAN=[[84,2],[83,1.5],[81,.5],[79,3],[77,1],[76,2],[74,2],[72,3],[67,1],[69,3],[69,1],[71,3],[71,1],[72,4],[60,1],[72,2],[69,1],[67,1.5],[65,.5],[64,1],[65,1],[64,2],[62,2],[60,4]];
-const HD=[C,C,C,C,C,G,C,C,F,F,G,G,C,C,C,F,C,C,C,G,C,C];
-$('dai').innerHTML=DOAN.map(([m])=>`<i style="transform:translateY(${(72-m)*1.4}px)"></i>`).join('');
+// Người xem gõ "We Wish You a Merry Christmas" (dân ca Anh, hết bản quyền), câu sau cao hơn câu trước để đi qua 17 cây: [nốt, số phách]
+const DOAN=[[55,2],[60,2],[60,1],[62,1],[60,1],[59,1],[57,2],[57,2],[57,2],[62,2],[62,1],[64,1],[62,1],[60,1],[59,2],[55,2],[67,2],[76,2],[76,1],[77,1],[76,1],[74,1],[72,2],[69,2],[79,1],[79,1],[81,2],[86,2],[83,2],[84,4]];
+const D3=(t,...h)=>[[t],h,h],HD=[[],...D3(48,55,64),...D3(53,57,60),...D3(50,57,65),...D3(43,55,59),...D3(48,60,67),...D3(45,57,64),[53,57],[50,57],[43,59],[48,55,64],[]];
+$('dai').innerHTML=DOAN.map(([m])=>`<i style="transform:translateY(${(70-m)*1.1}px)"></i>`).join('');
 const cham=[...$('dai').children];
 let hen=[],keu=[],dang=false,choi=false,vt=0,henTay,tay2=null;
 function dung(){hen.forEach(clearTimeout);keu.forEach(o=>{try{o.stop()}catch{}});hen=[];keu=[];dang=false;$('hat').textContent='Nghe cả dàn';cays.forEach(c=>c.classList.remove('hat'))}
@@ -75,7 +75,7 @@ function go(i){
   if(!choi)return;
   antay();if(trung){cham[vt++].classList.add('on');chi()}
   if(vt<DOAN.length)henTay=setTimeout(hientay,8000);
-  else henKet=setTimeout(()=>phat(DOAN,HD,.27,0,true,()=>ket(true)),900);
+  else henKet=setTimeout(()=>phat(DOAN,HD,.23,0,true,()=>ket(true)),900);
 }
 // Kêu ngay lúc ngón tay chạm xuống; click chỉ dùng cho bàn phím và để mở khoá tiếng trên iPhone
 $('san').addEventListener('pointerdown',e=>{const c=e.target.closest('.ca');if(c&&e.button===0)go(+c.dataset.i)});
