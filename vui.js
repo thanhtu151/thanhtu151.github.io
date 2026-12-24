@@ -6,7 +6,7 @@ const cay=`<path d="M52 128h16v16H52z" fill="#a92534"/><path d="M42 40C40 62 26 
 const mieng='<path class="dong" d="M52 96q8 8 16 0" fill="none" stroke="#2b2024" stroke-width="4" stroke-linecap="round"/><g class="mo"><ellipse cx="60" cy="104" rx="10" ry="12" fill="#2b2024"/><ellipse cx="60" cy="111" rx="6" ry="4" fill="#d23645"/></g>';
 
 /* ---- Dàn đồng ca ---- */
-$('ca').innerHTML=`<h2>Dàn đồng ca 19 cây thông</h2><p>Bật tiếng lên rồi cho cả dàn hát. Hoặc chạm từng cây, mỗi cây một nốt, để tự chơi nhạc.</p><button class="go" id="hat" type="button">Cho cả dàn hát</button><ul id="san">${P.map((p,i)=>`<li><button class="ca" type="button" data-i="${i}" style="--n:${i%2?4:-4}deg"><svg viewBox="0 0 120 144" aria-hidden="true">${cay+mieng}</svg><span>${p[0]}</span></button></li>`).join('')}</ul>`;
+$('ca').innerHTML=`<h2>Dàn đồng ca 19 cây thông</h2><p>Bật tiếng lên nha. Mỗi cây một nốt.</p><div id="dai" aria-hidden="true"></div><ul id="san">${P.map((p,i)=>`<li><button class="ca" type="button" data-i="${i}" style="--n:${i%2?4:-4}deg;--s:${100-i*1.2}%"><svg viewBox="0 0 120 144" aria-hidden="true">${cay+mieng}</svg><span>${p[0]}</span></button></li>`).join('')}</ul><div id="nuthat"><button id="boqua" type="button">Bỏ qua</button><button class="phu" id="choilai" type="button" hidden>Chơi lại</button><button class="phu" id="hat" type="button" hidden>Nghe cả dàn</button></div>`;
 const cays=[...document.querySelectorAll('.ca')];
 let ac,out;
 function mo(){
@@ -26,23 +26,67 @@ function giong(midi,t,dai,to=.3){
 const nhun=(i,ms)=>{const c=cays[i];c.classList.remove('hat');void c.offsetWidth;c.classList.add('hat');clearTimeout(c.h);c.h=setTimeout(()=>c.classList.remove('hat'),ms)};
 // 19 cây là 19 nốt trưởng liên tiếp, từ Sol trầm
 const GAM=[0,2,4,5,7,9,11],not=i=>{const d=i+4;return 48+12*Math.floor(d/7)+GAM[d%7]};
-$('san').addEventListener('click',e=>{const c=e.target.closest('.ca');if(!c)return;mo();giong(not(+c.dataset.i),ac.currentTime+.01,.55);nhun(+c.dataset.i,480)});
+const cua=m=>{while(m<55)m+=12;while(m>86)m-=12;return cays.findIndex((_,i)=>not(i)===m)}; // cây giữ nốt này
 
 // Jingle Bells (1857, hết bản quyền): [nốt, số phách]
 const L=[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5]];
 const BAI=[...L,[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],...L,[67,1],[67,1],[65,1],[62,1],[60,4]];
 const C=[48,55,64],F=[53,57,60],G=[43,55,59],HA=[C,C,C,C,F,C,G,G,C,C,C,C,F,C,G,C];
-let hen=[],keu=[],dang=false;
-function dung(){hen.forEach(clearTimeout);keu.forEach(o=>{try{o.stop()}catch{}});hen=[];keu=[];dang=false;$('hat').textContent='Cho cả dàn hát';cays.forEach(c=>c.classList.remove('hat'))}
-$('hat').addEventListener('click',()=>{
-  if(dang)return dung();
+// Người xem gõ "Joy to the World" (1719/1839, hết bản quyền), trải trên 15 cây: [nốt, số phách]
+const DOAN=[[84,2],[83,1.5],[81,.5],[79,3],[77,1],[76,2],[74,2],[72,3],[67,1],[69,3],[69,1],[71,3],[71,1],[72,4],[60,1],[72,2],[69,1],[67,1.5],[65,.5],[64,1],[65,1],[64,2],[62,2],[60,4]];
+const HD=[C,C,C,C,C,G,C,C,F,F,G,G,C,C,C,F,C,C,C,G,C,C];
+$('dai').innerHTML=DOAN.map(([m])=>`<i style="transform:translateY(${(72-m)*1.4}px)"></i>`).join('');
+const cham=[...$('dai').children];
+let hen=[],keu=[],dang=false,choi=false,vt=0,henTay,tay2=null;
+function dung(){hen.forEach(clearTimeout);keu.forEach(o=>{try{o.stop()}catch{}});hen=[];keu=[];dang=false;$('hat').textContent='Nghe cả dàn';cays.forEach(c=>c.classList.remove('hat'))}
+// Cả dàn hát: nốt nào thì đúng cây giữ nốt đó nhún, thêm bè đệm. quet: cuối bài cả 19 cây hát lần lượt từ trầm tới cao
+function phat(bai,ha,p,len,quet,xong){
   mo();dang=true;$('hat').textContent='Dừng';flakes(70);
-  const p=.33,t0=ac.currentTime+.25,cho=(b,f)=>hen.push(setTimeout(f,250+b*p*1000));let b=0;
-  BAI.forEach(([m,d],k)=>{const i=k*7%19,h=b;keu.push(...giong(m+12,t0+h*p,d*p*.94,.34));cho(h,()=>nhun(i,d*p*850));b+=d});
-  HA.forEach((h,k)=>{for(const q of [0,2]){h.forEach(m=>keu.push(...giong(m,t0+(k*4+q)*p,p*1.7,.09)));cho(k*4+q,()=>cays.forEach((c,i)=>{if(i%4===(k*2+q/2)%4&&!c.classList.contains('hat'))nhun(i,p*1300)}))}});
-  cho(60,()=>cays.forEach((_,i)=>nhun(i,p*3800)));cho(b+.5,dung);
-});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&dang)dung()});
+  const t0=ac.currentTime+.25,cho=(b,f)=>hen.push(setTimeout(f,250+b*p*1000));let b=0;
+  ha.forEach((h,k)=>h.forEach(m=>{keu.push(...giong(m,t0+k*2*p,p*1.7,.09));cho(k*2,()=>nhun(cua(m),p*1500))}));
+  bai.forEach(([m,d])=>{const h=b;keu.push(...giong(m+len,t0+h*p,d*p*.94,.34));cho(h,()=>nhun(cua(m+len),d*p*850));b+=d});
+  if(quet){cays.forEach((_,i)=>{const h=b+i*.09/p;keu.push(...giong(not(i),t0+h*p,.3,.22));cho(h,()=>nhun(i,260))});b+=20*.09/p;
+    for(const m of [48,60,67,72,76,84])keu.push(...giong(m,t0+b*p,1.5,.13));cho(b,()=>cays.forEach((_,i)=>nhun(i,1500)));b+=1.6/p}
+  else cho(b-4,()=>cays.forEach((_,i)=>nhun(i,p*3800)));
+  cho(b+.5,()=>{dung();xong?.()});
+}
+// Cây cần chạm tiếp theo sáng lên và nhún; đứng im 8 giây thì bàn tay hiện lại ở cây đó
+const toi=()=>choi&&vt<DOAN.length?cays[cua(DOAN[vt][0])]:null;
+function chi(){cays.forEach(c=>c.classList.toggle('toi',c===toi()));const c=toi();if(c&&vt){const r=c.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)c.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function antay(){clearTimeout(henTay);tay2?.remove()}
+function hientay(){
+  antay();chi();if(!toi()||dang)return;
+  if(!tay2){tay2=document.createElement('div');tay2.id='tay2';tay2.setAttribute('aria-hidden','true');tay2.append(document.createElement('i'));const s=$('tay')?.querySelector('svg');if(s)tay2.append(s.cloneNode(true))}
+  toi().after(tay2);
+}
+function ket(cuon){ // hiện lời chúc chung và hai nút nghe lại
+  choi=false;antay();chi();clearTimeout(henKet);$('boqua').hidden=true;$('choilai').hidden=$('hat').hidden=$('chung').hidden=false;window.NOEL.xong();
+  if(cuon)$('chung').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+let henKet;
+function batdau(){
+  mo();dung();clearTimeout(henKet);choi=true;vt=0;cham.forEach(c=>c.classList.remove('on'));
+  $('boqua').hidden=false;$('choilai').hidden=$('hat').hidden=$('chung').hidden=true;hientay();
+}
+function go(i){
+  mo();if(dang||(choi&&vt>=DOAN.length))return nhun(i,300);
+  const trung=cays[i]===toi(),d=trung?DOAN[vt][1]:1;
+  giong(not(i),ac.currentTime,Math.min(.9,.34+d*.15),.3);nhun(i,260+d*100);
+  if(!choi)return;
+  antay();if(trung){cham[vt++].classList.add('on');chi()}
+  if(vt<DOAN.length)henTay=setTimeout(hientay,8000);
+  else henKet=setTimeout(()=>phat(DOAN,HD,.27,0,true,()=>ket(true)),900);
+}
+// Kêu ngay lúc ngón tay chạm xuống; click chỉ dùng cho bàn phím và để mở khoá tiếng trên iPhone
+$('san').addEventListener('pointerdown',e=>{const c=e.target.closest('.ca');if(c&&e.button===0)go(+c.dataset.i)});
+$('san').addEventListener('click',e=>{const c=e.target.closest('.ca');if(!c)return;mo();if(e.detail===0)go(+c.dataset.i)});
+$('san').addEventListener('contextmenu',e=>e.preventDefault());
+$('boqua').addEventListener('click',()=>{dung();ket(true)});
+$('choilai').addEventListener('click',()=>{batdau();$('ghep').scrollIntoView({block:'start'})});
+$('hat').addEventListener('click',()=>{if(dang)return dung();phat(BAI,HA.flatMap(h=>[h,h]),.33,12)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dang){dung();if(choi)ket()}});
+window.NOEL.choi=batdau;
+if(window.NOEL.daxong())ket();else{choi=true;addEventListener('load',hientay)}
 
 /* ---- Quẻ vui 2027 ---- */
 const Q=[
