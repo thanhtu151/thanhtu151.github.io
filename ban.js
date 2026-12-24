@@ -3,15 +3,15 @@
 const {P,$,Q,ve,cur}=window.NOEL;
 document.body.insertAdjacentHTML('beforeend',`<dialog id="ban" aria-label="Cây thông trên bàn"><video id="cam" playsinline muted autoplay></video><canvas id="ba"></canvas>
 <div id="vao"><h2>Mời cây thông ra bàn</h2><p>Chĩa điện thoại vào mặt bàn, cây thông mang tên bạn sẽ nhảy ra.</p><button class="go" id="mocam" type="button">Bật camera</button><button class="phu go" id="kocam" type="button">Không dùng camera</button><small>Hình camera chỉ hiện trên máy bạn, không gửi đi đâu.</small></div>
-<p id="nhac" role="status"></p><button id="tat" type="button" aria-label="Đóng">×</button>
-<div id="dk" hidden><button class="phu" id="lay" type="button">Đặt lại</button><button class="go" id="laccay" type="button">Lắc ra quẻ</button><button class="phu" id="chup" type="button">Chụp ảnh</button></div>
+<div id="tay" aria-hidden="true" hidden><i></i><svg viewBox="0 0 64 76"><path d="M20 5c4 0 7 3 7 7v20c1-2 3-3 5-3 3 0 5 2 6 4 1-1 3-2 5-2 3 0 5 2 6 4 5-2 9 1 9 6v14c0 11-8 18-19 18h-5c-7 0-11-3-15-9L7 47c-2-4-1-7 2-9 2-1 5 0 7 3V12c0-4 1-7 4-7z" fill="#f7f0e3" stroke="#430b17" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 35v11M49 37v9M27 32v13" stroke="#430b17" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></div><p id="nhac" role="status"></p><button id="tat" type="button" aria-label="Đóng">×</button>
+<div id="dk" hidden><button class="phu" id="lay" type="button">Đặt lại</button><button id="laccay" type="button">Lắc cây để rút quẻ</button><button class="phu" id="chup" type="button">Chụp ảnh</button></div>
 <div id="xem" hidden><img id="anhban" alt="Ảnh cây thông trên bàn"><div><button class="go" id="luuban" type="button">Lưu ảnh</button><button class="phu" id="chuplai" type="button">Chụp lại</button></div><small>Nút lưu không chạy thì nhấn giữ vào ảnh.</small></div></dialog>`);
 const CDN=['https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js','https://unpkg.com/three@0.147.0/build/three.min.js'];
 const nap=u=>new Promise((ok,loi)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=loi;document.head.append(s)});
 const tai=async()=>{for(const u of CDN){if(window.THREE)return;try{await nap(u)}catch{}}if(!window.THREE)throw 1};
 let hennoi;const noi=t=>{$('nhac').textContent=t;clearTimeout(hennoi);if(t)hennoi=setTimeout(()=>{$('nhac').textContent=''},9000)};
 let T,may,canh,mat,cay,than,bong,tuyet,den=[],the=null,luong=null,chay=0,ten='',tep=null;
-let huong=null,yaw0=0,cao=.45,co=1,xoay=0,t0=0,lacluc=-9,theluc=0,truoc=-1;
+let huong=null,yaw0=0,cao=.45,co=1,xoay=0,t0=0,lacluc=-9,theluc=0,chi=false;
 
 // Đọc đường SVG tuyệt đối (M L H V C Q Z) thành hình phẳng của three.js
 function hinh(d){
@@ -74,9 +74,18 @@ function datcay(nx=0,ny=-.42){
   cay.position.set(v.x/ngang*xa,-cao,v.z/ngang*xa);yaw0=Math.atan2(-cay.position.x,-cay.position.z);
 }
 const nay=t=>t<=0?0:t>=1?1:1+2**(-9*t)*Math.sin((t*9-.75)*2.1)*-1;
+// Bàn tay gõ vào cây, cây rung nhẹ theo nhịp gõ, để người xem tự hiểu là chạm vào cây
+function chitay(a){
+  const g=chi&&a>1.8&&!ngon.size?(a-1.8)%1.9:-1;$('tay').hidden=g<0;if(g<0)return 0;
+  mat.updateMatrixWorld();cay.updateMatrixWorld();const v=cay.localToWorld(new T.Vector3(70,215,40)).project(mat),go=Math.max(0,1-Math.abs(g-.6)/.28),s=g-.6;
+  $('tay').style.transform='translate('+(v.x+1)/2*$('ban').clientWidth+'px,'+(1-v.y)/2*$('ban').clientHeight+'px)';
+  $('tay').lastChild.style.transform='translate('+(1-go)*16+'px,'+(1-go)*20+'px) scale('+(1-go*.12)+')';
+  const o=$('tay').firstChild.style;o.opacity=s>0&&s<.7?1-s/.7:0;o.transform='scale('+(.3+Math.max(0,s)*1.9)+')';
+  return s>0&&s<.8?Math.sin(s*28)*.075*(1-s/.8):0;
+}
 function ve1(ms){
   chay=requestAnimationFrame(ve1);const t=ms/1000;nhin();
-  const a=t-t0,l=t-lacluc,r=l<1.1?Math.sin(l*34)*.17*(1-l/1.1):0;
+  const a=t-t0,l=t-lacluc,r=l<1.1?Math.sin(l*34)*.17*(1-l/1.1):chitay(a);
   cay.scale.setScalar(.3/468*co);cay.rotation.set(0,yaw0+xoay+Math.sin(t*.9)*.2,0);
   cay.hop.scale.setScalar(Math.max(.001,nay(a/.7)));cay.hop.rotation.z=-r*.5;
   const m=Math.max(.001,nay((a-.6)/1));than.scale.set(m,m*(1+Math.sin(t*2.6)*.012),m);than.position.y=70*(1-m)+(l<1.1?Math.abs(Math.sin(l*12))*16*(1-l/1.1):0);than.rotation.z=r;
@@ -91,9 +100,9 @@ function ve1(ms){
   may.render(canh,mat);
 }
 async function laccay(){
-  const t=performance.now()/1000;if(!cay||t-lacluc<2.4||t-t0<1.5||!$('xem').hidden)return;lacluc=t;try{navigator.vibrate?.([50,40,50,40,90])}catch{}
+  const t=performance.now()/1000;if(!cay||t-lacluc<2.4||t-t0<1.5||!$('xem').hidden)return;lacluc=t;chi=false;$('tay').hidden=true;try{navigator.vibrate?.([50,40,50,40,90])}catch{}
   if(the){mat.remove(the);the.material.map.dispose();the.material.dispose();the.geometry.dispose();the=null}
-  let k;do k=Math.floor(Math.random()*Q.length);while(k===truoc);truoc=k;noi('');
+  const k=window.NOEL.so();noi('');
   const c=await ve(Q[k]);const m=new T.CanvasTexture(c);m.encoding=T.sRGBEncoding;m.anisotropy=4;
   the=new T.Mesh(new T.PlaneGeometry(1,1.25),new T.MeshBasicMaterial({map:m,side:T.DoubleSide,depthTest:false,transparent:true}));the.renderOrder=9;the.visible=false;mat.add(the);theluc=Math.max(performance.now()/1000,t+.85);
   noi(Q[k][0]+'! Bấm Chụp ảnh để khoe group.');
@@ -108,12 +117,12 @@ async function batdau(coCam){
   if(xin){await xin;addEventListener('deviceorientation',nghiengmay);addEventListener('devicemotion',lacmay)}
   if(cam)await cam;
   if(!$('ban').open)return;
-  await vietten();$('vao').hidden=true;$('dk').hidden=false;khung();co=1;xoay=0;await new Promise(r=>setTimeout(r,120));datcay();t0=performance.now()/1000;cancelAnimationFrame(chay);chay=requestAnimationFrame(ve1);
-  noi(hong?'Không mở được camera ở đây nên cây đứng trong tuyết. Muốn thấy trên bàn thì mở trang bằng Safari hoặc Chrome.':'Kéo cây tới chỗ bạn muốn. Lắc điện thoại hoặc chạm vào cây để lấy quẻ.');
+  await vietten();$('vao').hidden=true;$('dk').hidden=false;khung();co=1;xoay=0;await new Promise(r=>setTimeout(r,120));datcay();t0=performance.now()/1000;chi=true;cancelAnimationFrame(chay);chay=requestAnimationFrame(ve1);
+  noi(hong?'Không mở được camera ở đây nên cây đứng trong tuyết. Muốn thấy trên bàn thì mở trang bằng Safari hoặc Chrome.':'');
 }
 let cu=null;const lacmay=e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(cu&&Math.abs(a.x-cu.x)+Math.abs(a.y-cu.y)+Math.abs(a.z-cu.z)>24)laccay();cu={x:a.x,y:a.y,z:a.z}};
 function dong(){
-  cancelAnimationFrame(chay);chay=0;luong?.getTracks().forEach(x=>x.stop());luong=null;$('cam').srcObject=null;$('cam').hidden=true;$('ban').classList.remove('cocam');huong=null;removeEventListener('deviceorientation',nghiengmay);removeEventListener('devicemotion',lacmay);
+  chi=false;$('tay').hidden=true;  cancelAnimationFrame(chay);chay=0;luong?.getTracks().forEach(x=>x.stop());luong=null;$('cam').srcObject=null;$('cam').hidden=true;$('ban').classList.remove('cocam');huong=null;removeEventListener('deviceorientation',nghiengmay);removeEventListener('devicemotion',lacmay);
   if(the){mat.remove(the);the=null}$('vao').hidden=false;$('dk').hidden=$('xem').hidden=true;$('mocam').disabled=$('kocam').disabled=false;$('mocam').textContent='Bật camera';noi('');
 }
 $('goi').addEventListener('click',()=>{ten=P[cur()][0];dong();$('ban').showModal()});

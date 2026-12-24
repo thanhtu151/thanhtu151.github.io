@@ -75,7 +75,7 @@ const Q=[
 ["Quẻ Tủ Lạnh","Mở ra lúc nào cũng có đồ ăn ngon chờ sẵn.","ghi tên lên hộp của mình","ăn nhầm hộp không tên"],
 ["Quẻ Cây Thông","Đứng yên một chỗ thôi mà vẫn toả sáng.","lắc hộp quà lấy hên","cất móc khoá trong ngăn tủ"]
 ];
-document.body.insertAdjacentHTML('beforeend',`<dialog id="que" aria-labelledby="tq"><div><div id="xin"><h2 id="tq">Quẻ vui 2027</h2><p id="moi">Lắc điện thoại hoặc chạm vào ống quẻ.</p><button id="ong" type="button" aria-label="Rút quẻ"><svg viewBox="0 0 150 230"><g fill="#c99a52"><path d="M42 44h7v70h-7zM54 30h7v84h-7zM66 40h7v74h-7zM90 34h7v80h-7zM102 46h7v68h-7z"/></g><g fill="#a92534"><path d="M42 44h7v11h-7zM54 30h7v11h-7zM66 40h7v11h-7zM90 34h7v11h-7zM102 46h7v11h-7z"/></g><g class="the"><path d="M76 26h11v104H76z" fill="#ffd76a"/><path d="M76 26h11v18H76z" fill="#d23645"/></g><path d="M32 92v112a43 13 0 0 0 86 0V92a43 13 0 0 1-86 0z" fill="#d9a65a"/><path d="M96 103q22-3 22-11v112q0 8-22 11z" fill="#b57f38"/><path d="M32 92a43 13 0 0 0 86 0" fill="none" stroke="#8a5a22" stroke-width="5"/><path d="M32 128a43 13 0 0 0 86 0v52a43 13 0 0 1-86 0z" fill="#d23645"/><path d="M96 139q22-3 22-11v52q0 8-22 11z" fill="#a92534"/><text x="74" y="173" text-anchor="middle" fill="#f7f0e3" style="font:800 27px 'Baloo 2',sans-serif">2027</text></svg></button><button id="bat" type="button" class="phu go" hidden>Cho phép lắc điện thoại</button></div><div id="kq" hidden><img id="anh" alt=""><div class="nut"><button id="luu" type="button" class="go">Lưu ảnh</button><button id="lai" type="button" class="phu">Rút quẻ khác</button></div><small>Nút lưu không chạy thì nhấn giữ vào ảnh. Quẻ cho vui thôi nha.</small></div><div class="nut"><button id="dq" type="button" class="phu">Đóng</button></div></div></dialog>`);
+document.body.insertAdjacentHTML('beforeend',`<dialog id="que" aria-labelledby="tq"><div><div id="xin"><h2 id="tq">Quẻ vui 2027</h2><p id="moi">Lắc điện thoại hoặc chạm vào ống quẻ.</p><button id="ong" type="button" aria-label="Rút quẻ"><svg viewBox="0 0 150 230"><g fill="#c99a52"><path d="M42 44h7v70h-7zM54 30h7v84h-7zM66 40h7v74h-7zM90 34h7v80h-7zM102 46h7v68h-7z"/></g><g fill="#a92534"><path d="M42 44h7v11h-7zM54 30h7v11h-7zM66 40h7v11h-7zM90 34h7v11h-7zM102 46h7v11h-7z"/></g><g class="the"><path d="M76 26h11v104H76z" fill="#ffd76a"/><path d="M76 26h11v18H76z" fill="#d23645"/></g><path d="M32 92v112a43 13 0 0 0 86 0V92a43 13 0 0 1-86 0z" fill="#d9a65a"/><path d="M96 103q22-3 22-11v112q0 8-22 11z" fill="#b57f38"/><path d="M32 92a43 13 0 0 0 86 0" fill="none" stroke="#8a5a22" stroke-width="5"/><path d="M32 128a43 13 0 0 0 86 0v52a43 13 0 0 1-86 0z" fill="#d23645"/><path d="M96 139q22-3 22-11v52q0 8-22 11z" fill="#a92534"/><text x="74" y="173" text-anchor="middle" fill="#f7f0e3" style="font:800 27px 'Baloo 2',sans-serif">2027</text></svg></button><button id="bat" type="button" class="phu go" hidden>Cho phép lắc điện thoại</button></div><div id="kq" hidden><img id="anh" alt=""><div class="nut"><button id="luu" type="button" class="go">Lưu ảnh</button><button id="lai" hidden type="button" class="phu">Rút quẻ khác</button></div><small>Nút lưu không chạy thì nhấn giữ vào ảnh. Quẻ cho vui thôi nha.</small></div><div class="nut"><button id="dq" type="button" class="phu">Đóng</button></div></div></dialog>`);
 let ten='',truoc=-1,ban=false,tep=null;
 const hinh=new Image();hinh.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="576" viewBox="0 0 120 144">${cay}<path d="M52 96q8 8 16 0" fill="none" stroke="#2b2024" stroke-width="4" stroke-linecap="round"/></svg>`);
 async function ve(q){
@@ -99,8 +99,10 @@ async function ve(q){
   }
   return c;
 }
+// Mỗi người một quẻ cố định, không ai trùng ai, mở lại hay đổi máy vẫn quẻ đó
+const so=()=>(cur()*11+5)%Q.length;
 async function rut(){
-  if(ban||!$('kq').hidden)return;ban=true;let k;do k=Math.floor(Math.random()*Q.length);while(k===truoc);truoc=k;
+  if(ban||!$('kq').hidden)return;ban=true;const k=so();
   try{navigator.vibrate?.([60,50,60,50,120])}catch{}
   $('ong').classList.add('rung');setTimeout(()=>$('ong').classList.replace('rung','ra'),820);
   const [c]=await Promise.all([ve(Q[k]),new Promise(r=>setTimeout(r,1450))]);
@@ -125,5 +127,5 @@ const luu=async(tep,anh,tenanh)=>{
   const a=document.createElement('a');a.href=anh;a.download=tenanh;a.click();
 };
 $('luu').addEventListener('click',()=>luu(tep,$('anh').src,'que-2027.png'));
-Object.assign(window.NOEL,{Q,ve:(q,t=P[cur()][0])=>{ten=t;return ve(q)},luu});
+Object.assign(window.NOEL,{Q,so,ve:(q,t=P[cur()][0])=>{ten=t;return ve(q)},luu});
 }
