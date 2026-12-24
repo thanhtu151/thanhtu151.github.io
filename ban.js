@@ -4,7 +4,7 @@ const {P,$,Q,ve,cur}=window.NOEL;
 document.body.insertAdjacentHTML('beforeend',`<dialog id="ban" aria-label="Cây thông trên bàn"><video id="cam" playsinline muted autoplay></video><canvas id="ba"></canvas>
 <div id="vao"><h2>Mời cây thông ra bàn</h2><p>Chĩa điện thoại vào mặt bàn, cây thông mang tên bạn sẽ nhảy ra.</p><button class="go" id="mocam" type="button">Bật camera</button><button class="phu go" id="kocam" type="button">Không dùng camera</button><small>Hình camera chỉ hiện trên máy bạn, không gửi đi đâu.</small></div>
 <div id="tay" aria-hidden="true" hidden><i></i><svg viewBox="0 0 64 76"><path d="M20 5c4 0 7 3 7 7v20c1-2 3-3 5-3 3 0 5 2 6 4 1-1 3-2 5-2 3 0 5 2 6 4 5-2 9 1 9 6v14c0 11-8 18-19 18h-5c-7 0-11-3-15-9L7 47c-2-4-1-7 2-9 2-1 5 0 7 3V12c0-4 1-7 4-7z" fill="#f7f0e3" stroke="#430b17" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 35v11M49 37v9M27 32v13" stroke="#430b17" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></div><p id="nhac" role="status"></p><button id="tat" type="button" aria-label="Đóng">×</button>
-<div id="dk" hidden><button class="phu" id="lay" type="button">Đặt lại</button><button id="laccay" type="button">Lắc cây để rút quẻ</button><button class="phu" id="chup" type="button">Chụp ảnh</button></div>
+<div id="dk" hidden><button class="phu" id="lay" type="button">Đặt lại</button><button id="laccay" type="button">Lắc cây để rút quẻ</button><button class="phu" id="chup" type="button">Chụp ảnh</button><button class="go" id="sanghat" type="button" hidden>Dàn đồng ca</button></div>
 <div id="xem" hidden><img id="anhban" alt="Ảnh cây thông trên bàn"><div><button class="go" id="luuban" type="button">Lưu ảnh</button><button class="phu" id="chuplai" type="button">Chụp lại</button></div><small>Nút lưu không chạy thì nhấn giữ vào ảnh.</small></div></dialog>`);
 const CDN=['https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js','https://unpkg.com/three@0.147.0/build/three.min.js'];
 const nap=u=>new Promise((ok,loi)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=loi;document.head.append(s)});
@@ -105,7 +105,7 @@ async function laccay(){
   const k=window.NOEL.so();noi('');
   const c=await ve(Q[k]);const m=new T.CanvasTexture(c);m.encoding=T.sRGBEncoding;m.anisotropy=4;
   the=new T.Mesh(new T.PlaneGeometry(1,1.25),new T.MeshBasicMaterial({map:m,side:T.DoubleSide,depthTest:false,transparent:true}));the.renderOrder=9;the.visible=false;mat.add(the);theluc=Math.max(performance.now()/1000,t+.85);
-  noi(Q[k][0]+'! Bấm Chụp ảnh để khoe group.');
+  $('sanghat').hidden=false;noi(Q[k][0]+'! Bấm Chụp ảnh để khoe group.');
 }
 async function batdau(coCam){
   $('mocam').disabled=$('kocam').disabled=true;$('mocam').textContent='Đang gọi cây thông…';
@@ -122,13 +122,13 @@ async function batdau(coCam){
 }
 let cu=null;const lacmay=e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(cu&&Math.abs(a.x-cu.x)+Math.abs(a.y-cu.y)+Math.abs(a.z-cu.z)>24)laccay();cu={x:a.x,y:a.y,z:a.z}};
 function dong(){
-  chi=false;$('tay').hidden=true;  cancelAnimationFrame(chay);chay=0;luong?.getTracks().forEach(x=>x.stop());luong=null;$('cam').srcObject=null;$('cam').hidden=true;$('ban').classList.remove('cocam');huong=null;removeEventListener('deviceorientation',nghiengmay);removeEventListener('devicemotion',lacmay);
+  chi=false;$('tay').hidden=$('sanghat').hidden=true;  cancelAnimationFrame(chay);chay=0;luong?.getTracks().forEach(x=>x.stop());luong=null;$('cam').srcObject=null;$('cam').hidden=true;$('ban').classList.remove('cocam');huong=null;removeEventListener('deviceorientation',nghiengmay);removeEventListener('devicemotion',lacmay);
   if(the){mat.remove(the);the=null}$('vao').hidden=false;$('dk').hidden=$('xem').hidden=true;$('mocam').disabled=$('kocam').disabled=false;$('mocam').textContent='Bật camera';noi('');
 }
 $('goi').addEventListener('click',()=>{ten=P[cur()][0];dong();$('ban').showModal()});
 $('mocam').addEventListener('click',()=>batdau(true));$('kocam').addEventListener('click',()=>batdau(false));
 $('tat').addEventListener('click',()=>$('ban').close());$('ban').addEventListener('close',dong);
-$('laccay').addEventListener('click',laccay);$('lay').addEventListener('click',()=>{co=1;xoay=0;datcay()});
+$('sanghat').addEventListener('click',window.NOEL.nghe);$('laccay').addEventListener('click',laccay);$('lay').addEventListener('click',()=>{co=1;xoay=0;datcay()});
 addEventListener('resize',()=>{if(chay)khung()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('ban').open)$('ban').close()});
 // Một ngón kéo cây, hai ngón phóng to và xoay, chạm nhanh để lắc

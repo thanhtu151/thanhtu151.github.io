@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Cây thông Noel 2026</title><meta name="robots" content="noindex">
-<meta name="claude:search" content="Trang lời chúc Giáng Sinh có cây thông đội mũ Noel và 19 hộp quà mang tên. Mỗi người chạm hộp quà của mình, nhập số trên thiệp để đọc lời chúc riêng và nhận một mảnh chữ, rồi cả nhóm ghép thành một câu để mở dàn đồng ca cây thông biết hát. Có cây thông 3D đứng trên bàn qua camera, lắc ra quẻ vui đầu năm và chụp ảnh. Nền đỏ rượu, tuyết rơi. Còn gọi là thiệp Noel online, lịch mở quà.">
+<meta name="claude:search" content="Trang lời chúc Giáng Sinh có cây thông đội mũ Noel và 19 hộp quà mang tên. Mỗi người chạm hộp quà của mình, nhập số trên thiệp để đọc lời chúc riêng, rồi nghe dàn đồng ca cây thông biết hát. Có cây thông 3D đứng trên bàn qua camera, lắc ra quẻ vui đầu năm và chụp ảnh. Nền đỏ rượu, tuyết rơi. Còn gọi là thiệp Noel online, lịch mở quà.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700&display=swap">
 <style>
@@ -27,12 +27,9 @@ button{cursor:pointer;border:0;color:inherit;font-size:18px}
 .bulb{fill:#7d2a2f;transition:fill .5s}.halo{fill:var(--light);opacity:0;transition:opacity .5s}
 .on .bulb{fill:var(--light)}.on .halo{opacity:.28}
 #ghep{background:var(--greend);padding:52px 18px 60px}#ghep>div{max-width:820px;margin:auto}
-#o{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0}
-#o span{display:flex;gap:5px}#o b{display:grid;place-items:center;width:42px;height:52px;border-radius:8px;background:#17452f;font:800 25px/1 "Baloo 2",sans-serif;position:relative;color:var(--ink)}
-#o b.on{background:var(--cream)}#o b:not(.on)::after{content:attr(data-n);color:#a9cdbb;font:700 15px Nunito,sans-serif}
 form{display:flex;gap:10px;flex-wrap:wrap}
 input{font:700 18px Nunito,sans-serif;height:52px;border-radius:12px;border:2px solid transparent;background:var(--cream);color:var(--ink);padding:0 16px}
-#cau{flex:1 1 240px}.go{height:52px;padding:0 24px;border-radius:12px;background:var(--red);color:#fff;font-weight:700}
+.go{height:52px;padding:0 24px;border-radius:12px;background:var(--red);color:#fff;font-weight:700}
 .err{min-height:27px;margin:8px 0 0;font-weight:700;color:var(--light)}
 #chung{margin-top:20px;background:var(--cream);color:var(--ink);border-radius:16px;padding:26px 24px}#chung p:last-child{margin:0}
 footer{background:var(--deep);text-align:center;padding:22px 18px}
@@ -45,15 +42,13 @@ dialog::backdrop{background:#2a060ee0}
 @keyframes sh{20%,60%{transform:rotate(-7deg)}40%,80%{transform:rotate(7deg)}}
 #card form{justify-content:center;flex-wrap:nowrap}#so{width:130px;text-align:center;font-size:26px;letter-spacing:5px;border-color:#cbbfa9;background:#fff}
 #card .err{color:var(--redd)}#loi{font-size:18px;text-align:left}#ky{text-align:right;font:700 21px "Baloo 2",sans-serif}
-#manh{display:flex;gap:14px;align-items:center;text-align:left;background:var(--greend);color:var(--cream);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.4}
-#manh b{flex:none;display:grid;place-items:center;width:48px;height:56px;border-radius:8px;background:var(--cream);color:var(--ink);font:800 30px/1 "Baloo 2",sans-serif}
 #dong{margin-top:14px;height:46px;padding:0 22px;border-radius:12px;background:#e6dcc9;color:var(--ink);font-weight:700}
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.55;animation:f linear infinite}
 @keyframes f{to{transform:translate(40px,105vh)}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}#snow{display:none}}
-</style><link rel="stylesheet" href="vui.css?v=4"></head><body>
+</style><link rel="stylesheet" href="vui.css?v=5"></head><body>
 <main>
 <header><h1>Hộp quà nào có tên bạn?</h1><p>Chạm vào hộp quà của mình, nhập số trên thiệp để đọc lời chúc và thắp một bóng đèn cho cây thông.</p></header>
 <div id="tree"><svg viewBox="40 0 320 470" role="img" aria-label="Cây thông mặt cười đội mũ Noel, treo hộp quà">
@@ -74,22 +69,20 @@ dialog::backdrop{background:#2a060ee0}
 </svg><p id="dem" class="t" aria-live="polite"></p></div>
 <div id="gifts"></div>
 </main>
-<section id="ghep"><div><h2>Còn một món quà chung</h2><p>Mỗi hộp quà giấu một chữ cái có đánh số. Nhắn chữ của bạn vào group, ghép đủ câu rồi gõ vào đây. Gõ đúng thì 19 cây thông sẽ sống dậy và hát. Thiếu vài chữ vẫn đoán được đó.</p>
-<div id="o"></div>
-<form id="fc"><input id="cau" aria-label="Câu ghép được" placeholder="Gõ cả câu, không cần dấu" autocomplete="off"><button class="go">Mở quà chung</button></form><p class="err" id="e2" role="status"></p>
-<div id="chung" hidden tabindex="-1"><h2>Giáng Sinh an lành nhen!</h2><p>Cả công ty mình quen nhắn tin hơn nói chuyện, nên lời chúc này cũng gửi qua màn hình cho đúng kiểu.</p><p>Cảm ơn mọi người vì một năm làm việc cùng nhau. Chúc ai cũng có một mùa Noel ấm áp, một năm mới khoẻ mạnh, và thêm vài lần quay sang bàn bên cạnh để cười với nhau.</p><p class="t" style="font-size:21px;font-weight:700">Tứ</p></div><div id="ca" hidden></div></div></section>
+<section id="ghep" hidden><div><div id="ca"></div>
+<div id="chung" tabindex="-1"><h2>Giáng Sinh an lành nhen!</h2><p>Cả công ty mình quen nhắn tin hơn nói chuyện, nên lời chúc này cũng gửi qua màn hình cho đúng kiểu.</p><p>Cảm ơn mọi người vì một năm làm việc cùng nhau. Chúc ai cũng có một mùa Noel ấm áp, một năm mới khoẻ mạnh, và thêm vài lần quay sang bàn bên cạnh để cười với nhau.</p><p class="t" style="font-size:21px;font-weight:700">Tứ</p></div></div></section>
 <footer>Tứ làm tặng mọi người, Noel 2026</footer>
 <div id="snow" aria-hidden="true"></div>
 <dialog id="d" aria-labelledby="ten"><div id="card">
 <svg id="box" viewBox="0 0 132 118" aria-hidden="true"><rect x="14" y="40" width="104" height="74" rx="11" fill="#d23645"/><path d="M90 40h28v63q0 11-11 11H90z" fill="#a92534"/><g id="lid"><rect x="5" y="24" width="122" height="27" rx="8" fill="#e6dcc9"/><path d="M66 26C50 8 26 10 26 25s26 16 40 1c14 15 40 14 40-1S82 8 66 26z" fill="#d23645"/><circle cx="66" cy="26" r="8" fill="#a92534"/></g></svg>
 <h2 id="ten"></h2>
 <div id="hoi"><p style="margin-inline:auto">Nhập số có 3 chữ số trên thiệp của bạn.</p><form id="fs"><input id="so" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Số trên thiệp"><button class="go">Mở quà</button></form><p class="err" id="e1" role="status"></p></div>
-<div id="thu" hidden><p id="loi"></p><p id="ky">Tứ</p><div id="manh"><b></b><span></span></div><button class="go" id="goi" type="button">Mời cây thông ra bàn</button><button class="phu go" id="rut" type="button" hidden>Rút quẻ</button></div>
+<div id="thu" hidden><p id="loi"></p><p id="ky">Tứ</p><button class="go" id="goi" type="button">Mời cây thông ra bàn</button><button class="phu go" id="rut" type="button" hidden>Rút quẻ</button></div>
 <button id="dong" type="button">Đóng</button>
 </div></dialog>
 <script>
 {
-// [tên, số trên thiệp, vị trí chữ cái trong câu, lời chúc]
+// [tên, số trên thiệp, số cũ của trò ghép chữ (không dùng nữa), lời chúc]
 const P=[
 ["Youth", "472", 5, "Chúc Youth một mùa Noel thật nhẹ đầu: việc xong sớm, tin nhắn ít lại, còn đồ ăn ngon thì nhiều lên. Năm mới cứ giữ năng lượng đúng như cái tên nha!"],
 ["A.Vy", "318", 12, "Gửi A.Vy một hộp quà nhỏ và một lời chúc to: Giáng Sinh ấm áp, năm mới làm gì cũng trôi. Hôm nào mệt thì lắc hộp quà một cái, coi như có người cổ vũ."],
@@ -111,17 +104,14 @@ const P=[
 ["Teru", "369", 15, "Merry Christmas, Teru! Chúc Teru đón Noel thật vui, năm mới khoẻ mạnh, nhiều chuyến đi hay và nhiều món ngon đáng nhớ."],
 ["Na", "725", 13, "Chị Na ơi, cảm ơn chị vì món quà hôm trước nha. Em in tặng lại chị cây thông này, hộp quà lắc được đó. Chúc chị Giáng Sinh ấm áp, năm mới ý tưởng đầy ắp và bản nào gửi đi cũng được duyệt ngay!"]
 ];
-const CAU='GIÁNG SINH AN LÀNH NHEN',CHU=[...CAU.replace(/ /g,'')];
 const B=[[178,160],[222,160],[158,190],[200,188],[242,190],[132,240],[268,240],[112,272],[288,272],[108,300],[150,290],[200,294],[250,290],[292,300],[78,334],[138,328],[200,334],[262,328],[322,334]];
 const $=i=>document.getElementById(i),KEY='cay-thong-noel-2026';
 let S={mo:[],chung:false},cur=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.mo))S={mo:s.mo.filter(i=>P[i]),chung:!!s.chung}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
 const bow='<svg viewBox="0 0 46 22" aria-hidden="true"><path d="M23 12C15 1 2 2 2 11s13 10 21 1c8 9 21 8 21-1S31 1 23 12z" fill="#d23645"/><circle cx="23" cy="12" r="5" fill="#a92534"/></svg>';
 $('gifts').innerHTML=P.map((p,i)=>`<button class="gift" data-i="${i}">${bow}${p[0]}</button>`).join('');
 $('bulbs').innerHTML=B.map(b=>`<g><circle class="halo" cx="${b[0]}" cy="${b[1]}" r="19"/><circle class="bulb" cx="${b[0]}" cy="${b[1]}" r="8.5"/></g>`).join('');
-let k=0;$('o').innerHTML=CAU.split(' ').map(w=>'<span>'+[...w].map(()=>`<b data-n="${++k}"></b>`).join('')+'</span>').join('');
 const flakes=n=>$('snow').innerHTML=Array.from({length:n},()=>{const r=3+Math.random()*5,t=9+Math.random()*10;return`<i style="left:${Math.random()*100}%;width:${r}px;height:${r}px;animation-duration:${t}s;animation-delay:${-Math.random()*t}s"></i>`}).join('');
 function draw(){
   const n=S.mo.length;
@@ -130,14 +120,12 @@ function draw(){
   $('dim').style.opacity=S.chung?0:.42*(1-Math.min(1,n/3));
   $('dem').textContent=S.chung?'Cây đã sáng rực!':n?`${P[S.mo[n-1]][0]} vừa thắp một bóng đèn`:'Cây đang chờ bạn thắp đèn';
   $('nhan').textContent=n?P[S.mo[n-1]][0]:'Noel';
-  document.querySelectorAll('#o b').forEach((b,i)=>{const on=S.chung||S.mo.some(j=>P[j][2]===i+1);b.classList.toggle('on',on);b.textContent=on?CHU[i]:''});
-  $('chung').hidden=$('ca').hidden=!S.chung;
+  $('ghep').hidden=!n&&!S.chung;
 }
 function show(open){
   const p=P[cur];$('ten').textContent=(open?'Gửi ':'Quà của ')+p[0];
   $('hoi').hidden=open;$('thu').hidden=!open;$('card').classList.toggle('open',open);
-  $('loi').textContent=p[3];$('manh').firstChild.textContent=CHU[p[2]-1];
-  $('manh').lastChild.textContent=`Chữ số ${p[2]} của câu bí mật. Nhắn vào group để cùng ghép nha.`;
+  $('loi').textContent=p[3];
 }
 $('gifts').addEventListener('click',e=>{const g=e.target.closest('.gift');if(!g)return;cur=+g.dataset.i;$('so').value='';$('e1').textContent='';show(S.mo.includes(cur));$('d').showModal();if(!S.mo.includes(cur))$('so').focus()});
 const shake=()=>{$('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake')};
@@ -147,10 +135,9 @@ $('fs').addEventListener('submit',e=>{e.preventDefault();shake();
   setTimeout(()=>{if(!S.mo.includes(who))S.mo.push(who);save();draw();if(cur===who)show(true)},480)});
 $('dong').addEventListener('click',()=>$('d').close());
 $('d').addEventListener('click',e=>{if(e.target===$('d'))$('d').close()});
-$('fc').addEventListener('submit',e=>{e.preventDefault();
-  if(plain($('cau').value)!==plain(CAU)){$('e2').textContent='Chưa đúng câu rồi, hỏi thêm vài chữ trong group nha.';return}
-  $('e2').textContent='';S.chung=true;save();draw();flakes(70);$('cau').blur();$('chung').scrollIntoView({block:'center'})});
-window.NOEL={P,$,flakes,cur:()=>cur};
+// Rút quẻ xong thì sang dàn đồng ca: cây sáng hết đèn và cả dàn hát luôn
+const nghe=()=>{for(const i of ['ban','que','d'])if($(i).open)$(i).close();S.chung=true;save();draw();flakes(70);$('ghep').scrollIntoView({block:'start'});if($('hat').textContent!=='Dừng')$('hat').click()};
+window.NOEL={P,$,flakes,nghe,cur:()=>cur};
 flakes(S.chung?70:26);draw();
 }
-</script><script src="vui.js?v=4"></script><script src="ban.js?v=4"></script></body></html>
+</script><script src="vui.js?v=5"></script><script src="ban.js?v=5"></script></body></html>
