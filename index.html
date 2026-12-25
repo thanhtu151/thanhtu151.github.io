@@ -51,7 +51,7 @@ dialog::backdrop{background:#2a060ee0}
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}#snow{display:none}}
 </style><link rel="stylesheet" href="vui.css?v=7"></head><body>
 <main>
-<header><h1>Hộp quà nào có tên bạn?</h1><p>Chạm vào hộp quà của mình, nhập số trên thiệp để đọc lời chúc và thắp một bóng đèn cho cây thông.</p></header>
+<header><h1>Hộp quà nào có tên bạn?</h1><p>Chạm vào hộp quà của mình, nhập số may mắn trên thiệp để đọc lời chúc và thắp một bóng đèn cho cây thông.</p></header>
 <div id="tree"><svg viewBox="40 0 320 470" role="img" aria-label="Cây thông mặt cười đội mũ Noel, treo hộp quà">
 <circle cx="196" cy="34" r="25" fill="none" stroke="#a92534" stroke-width="15"/>
 <path d="M176 345h48v50h-48z" fill="#a92534"/>
@@ -77,7 +77,7 @@ dialog::backdrop{background:#2a060ee0}
 <dialog id="d" aria-labelledby="ten"><div id="card">
 <svg id="box" viewBox="0 0 132 118" aria-hidden="true"><rect x="14" y="40" width="104" height="74" rx="11" fill="#d23645"/><path d="M90 40h28v63q0 11-11 11H90z" fill="#a92534"/><g id="lid"><rect x="5" y="24" width="122" height="27" rx="8" fill="#e6dcc9"/><path d="M66 26C50 8 26 10 26 25s26 16 40 1c14 15 40 14 40-1S82 8 66 26z" fill="#d23645"/><circle cx="66" cy="26" r="8" fill="#a92534"/></g></svg>
 <h2 id="ten"></h2>
-<div id="hoi"><p style="margin-inline:auto">Nhập số có 3 chữ số trên thiệp của bạn.</p><form id="fs"><input id="so" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Số trên thiệp"><button class="go">Mở quà</button></form><p class="err" id="e1" role="status"></p></div>
+<div id="hoi"><p style="margin-inline:auto">Nhập số may mắn trên thiệp của bạn.</p><form id="fs"><input id="so" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Số may mắn trên thiệp"><button class="go">Mở quà</button></form><p class="err" id="e1" role="status"></p></div>
 <div id="thu" hidden><p id="loi"></p><p id="ky">Tu</p><button class="go" id="goi" type="button">Mời cây thông ra bàn</button><button id="latu" type="button" hidden>Mình là Tứ</button><button class="phu go" id="rut" type="button" hidden>Rút quẻ</button></div>
 <button id="dong" type="button">Đóng</button>
 </div></dialog>
@@ -135,7 +135,7 @@ $('gifts').addEventListener('click',e=>{const g=e.target.closest('.gift');if(!g)
 $('latu').addEventListener('click',()=>{show(false);$('so').focus()});
 const shake=()=>{$('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake')};
 $('fs').addEventListener('submit',e=>{e.preventDefault();shake();
-  if($('so').value.trim()!==P[cur][1]){$('e1').textContent='Chưa đúng, xem lại số trên thiệp nha.';$('so').select();return}
+  if($('so').value.trim()!==P[cur][1]){$('e1').textContent='Chưa đúng, xem lại số may mắn trên thiệp nha.';$('so').select();return}
   const who=cur;$('so').blur();$('e1').textContent='';
   setTimeout(()=>{if(!S.mo.includes(who))S.mo.push(who);save();draw();if(cur===who)show(true)},480)});
 $('dong').addEventListener('click',()=>$('d').close());
