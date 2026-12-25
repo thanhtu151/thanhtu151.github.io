@@ -85,9 +85,9 @@ dialog::backdrop{background:#2a060ee0}
 {
 // [tên, số trên thiệp, số cũ của trò ghép chữ (không dùng nữa), lời chúc]
 const P=[
-["Youth", "472", 5, "Chúc chị Youth một mùa Noel thật nhẹ đầu: Việc xong sớm, tin nhắn ít lại, còn đồ ăn ngon thì nhiều lên. Năm mới chị cứ giữ năng lượng đúng như cái tên nha!"],
-["A.Vy", "318", 12, "Em gửi chị A.Vy một hộp quà nhỏ và một lời chúc to: Giáng Sinh ấm áp, năm mới làm gì cũng trôi. Hôm nào mệt thì chị lắc hộp quà một cái, coi như có người cổ vũ."],
-["T.Vy", "865", 1, "Chúc chị T.Vy Giáng Sinh có đủ ba thứ: Ngủ đủ giấc, ăn đủ ngon, cười đủ nhiều. Còn năm mới thì mong điều chị đang chờ sẽ tới sớm hơn dự kiến."],
+["Youth", "472", 5, "Chúc chị Xuân một mùa Noel thật nhẹ đầu: Việc xong sớm, tin nhắn ít lại, còn đồ ăn ngon thì nhiều lên. Năm mới chị cứ giữ năng lượng đúng như cái tên nha!"],
+["A.Vy", "318", 12, "Em gửi chị Vy một hộp quà nhỏ và một lời chúc to: Giáng Sinh ấm áp, năm mới làm gì cũng trôi. Hôm nào mệt thì chị lắc hộp quà một cái, coi như có người cổ vũ."],
+["T.Vy", "865", 1, "Chúc chị Vy Giáng Sinh có đủ ba thứ: Ngủ đủ giấc, ăn đủ ngon, cười đủ nhiều. Còn năm mới thì mong điều chị đang chờ sẽ tới sớm hơn dự kiến."],
 ["Sìn", "541", 9, "Chị Sìn ơi, Giáng Sinh vui vẻ! Chúc chị năm mới đi đâu cũng gặp đèn xanh, mở máy lên là việc chạy êm, tắt máy xuống là hết lo."],
 ["Ái", "207", 16, "Tên chị Ái đã có sẵn chữ thương rồi, nên em chỉ chúc chị nhận lại thật nhiều điều dễ thương. Giáng Sinh ấm áp và một năm mới bình yên nha chị."],
 ["Tính", "936", 3, "Chúc anh Tính một năm mới tính đâu trúng đó! Còn hôm nay thì anh khỏi tính gì hết, cứ ăn ngon, nghỉ ngơi và đón Giáng Sinh thật vui."],
@@ -102,8 +102,8 @@ const P=[
 ["Nhàn", "576", 4, "Chúc chị Nhàn năm mới được đúng như tên: Việc vẫn xong mà người vẫn nhàn. Giáng Sinh này chị nhớ dành cho mình một buổi không làm gì cả nha."],
 ["Tứ", "144", 17, "Hộp này là của em, người làm quà nè. Cảm ơn cả nhà đã mở hộp! Em chúc mọi người bốn điều cho hợp tên em: Sức khoẻ, niềm vui, tiền về đều và ngủ ngon."],
 ["Quyên", "981", 8, "Chúc cô Quyên Giáng Sinh an lành! Chúc cô năm mới nhẹ nhàng mà rực rỡ, gặp toàn người dễ thương và những ngày làm việc trôi êm ạ."],
-["Teru", "369", 15, "Merry Christmas, chị Teru! Chúc chị đón Noel thật vui, năm mới khoẻ mạnh, nhiều chuyến đi hay và nhiều món ngon đáng nhớ."],
-["Na", "725", 13, "Cảm ơn chị Na vì món quà nha. Chúc chị Noel vui, năm mới gửi bản nào duyệt bản đó!"]
+["Teru", "369", 15, "Merry Christmas, chị Trân! Chúc chị đón Noel thật vui, năm mới khoẻ mạnh, nhiều chuyến đi hay và nhiều món ngon đáng nhớ."],
+["Na", "725", 13, "Cảm ơn chị Na vì món quà hôm trước nha. Chúc chị Noel thật vui, ăn ngon ngủ kỹ. Năm mới nhiều sức khoẻ, ý tưởng tới đều, gửi bản nào duyệt bản đó, khỏi sửa tới lần thứ mười!"]
 ];
 const B=[[178,160],[222,160],[158,190],[200,188],[242,190],[132,240],[268,240],[112,272],[288,272],[108,300],[150,290],[200,294],[250,290],[292,300],[78,334],[138,328],[200,334],[262,328],[322,334]];
 const $=i=>document.getElementById(i),KEY='cay-thong-noel-2026';
@@ -127,7 +127,7 @@ function draw(){
 const TU=P.findIndex(p=>p[0]==='Tứ');
 function show(open){
   const p=P[cur],khach=open&&cur===TU&&!S.mo.includes(TU);$('goi').hidden=khach;$('latu').hidden=!khach;
-  $('ten').textContent=(cur===TU?'Hộp của ':(open?'Gửi ':'Quà của ')+(/^(Thắng|Hưng|Tính|Tuấn)$/.test(p[0])?'anh ':p[0]==='M.Anh'?'em ':p[0]==='Quyên'?'cô ':'chị '))+p[0];
+  $('ten').textContent=(cur===TU?'Hộp của ':(open?'Gửi ':'Quà của ')+(/^(Thắng|Hưng|Tính|Tuấn)$/.test(p[0])?'anh ':p[0]==='M.Anh'?'em ':p[0]==='Quyên'?'cô ':'chị '))+(open&&{Youth:'Xuân',Teru:'Trân','A.Vy':'Vy','T.Vy':'Vy'}[p[0]]||p[0]);
   $('hoi').hidden=open;$('thu').hidden=!open;$('card').classList.toggle('open',open);
   $('loi').textContent=p[3];
 }
