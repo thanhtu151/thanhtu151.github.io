@@ -88,7 +88,7 @@ const P=[
 ["Youth", "472", 5, "Chúc chị Xuân một mùa Noel thật nhẹ đầu: Việc xong sớm, tin nhắn ít lại, còn đồ ăn ngon thì nhiều lên. Năm mới chị cứ giữ năng lượng đúng như cái tên nha!"],
 ["A.Vy", "318", 12, "Em gửi chị Vy một hộp quà nhỏ và một lời chúc to: Giáng Sinh ấm áp, năm mới làm gì cũng trôi. Hôm nào mệt thì chị lắc hộp quà một cái, coi như có người cổ vũ."],
 ["T.Vy", "865", 1, "Chúc chị Vy Giáng Sinh có đủ ba thứ: Ngủ đủ giấc, ăn đủ ngon, cười đủ nhiều. Còn năm mới thì mong điều chị đang chờ sẽ tới sớm hơn dự kiến."],
-["Sìn", "541", 9, "Chị Sìn ơi, Giáng Sinh vui vẻ! Chúc chị năm mới đi đâu cũng gặp đèn xanh, mở máy lên là việc chạy êm, tắt máy xuống là hết lo."],
+["Sìn", "541", 9, "Chị Ngân ơi, Giáng Sinh vui vẻ! Chúc chị năm mới đi đâu cũng gặp đèn xanh, mở máy lên là việc chạy êm, tắt máy xuống là hết lo."],
 ["Ái", "207", 16, "Tên chị Ái đã có sẵn chữ thương rồi, nên em chỉ chúc chị nhận lại thật nhiều điều dễ thương. Giáng Sinh ấm áp và một năm mới bình yên nha chị."],
 ["Tính", "936", 3, "Chúc anh Tính một năm mới tính đâu trúng đó! Còn hôm nay thì anh khỏi tính gì hết, cứ ăn ngon, nghỉ ngơi và đón Giáng Sinh thật vui."],
 ["Hưng", "684", 18, "Giáng Sinh vui vẻ nha anh Hưng! Chúc anh năm mới nhiều sức khoẻ, nhiều hứng khởi, và lúc nào cần may mắn thì may mắn có mặt đúng giờ."],
@@ -127,7 +127,7 @@ function draw(){
 const TU=P.findIndex(p=>p[0]==='Tứ');
 function show(open){
   const p=P[cur],khach=open&&cur===TU&&!S.mo.includes(TU);$('goi').hidden=khach;$('latu').hidden=!khach;
-  $('ten').textContent=(cur===TU?'Hộp của ':(open?'Gửi ':'Quà của ')+(/^(Thắng|Hưng|Tính|Tuấn)$/.test(p[0])?'anh ':p[0]==='M.Anh'?'em ':p[0]==='Quyên'?'cô ':'chị '))+(open&&{Youth:'Xuân',Teru:'Trân','A.Vy':'Vy','T.Vy':'Vy'}[p[0]]||p[0]);
+  $('ten').textContent=(cur===TU?'Hộp của ':(open?'Gửi ':'Quà của ')+(/^(Thắng|Hưng|Tính|Tuấn)$/.test(p[0])?'anh ':p[0]==='M.Anh'?'em ':p[0]==='Quyên'?'cô ':'chị '))+(open&&{Youth:'Xuân','Sìn':'Ngân',Teru:'Trân','A.Vy':'Vy','T.Vy':'Vy'}[p[0]]||p[0]);
   $('hoi').hidden=open;$('thu').hidden=!open;$('card').classList.toggle('open',open);
   $('loi').textContent=p[3];
 }
